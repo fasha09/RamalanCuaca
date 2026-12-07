@@ -1,56 +1,69 @@
-# Welcome to your Expo app 👋
+# Aplikasi Ramalan Cuaca
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplikasi mobile untuk melihat kondisi cuaca terkini berdasarkan nama kota. Dibangun menggunakan React Native (Expo) dengan TypeScript dan data dari Open-Meteo API.
 
-## Get started
+## Identitas
 
-1. Install dependencies
+| | |
+|---|---|
+| Nama | Fasha Dania |
+| NPM | 41155050240015 |
+| Kelas | IF-A |
+| Mata Kuliah | Pemrograman Mobile |
 
+## Fitur
+
+- Pencarian cuaca berdasarkan nama kota (kota awal: Bandung).
+- Menampilkan nama kota dan negara, suhu (°C), kondisi cuaca, dan kecepatan angin (km/j).
+- Kondisi cuaca ditentukan dari kode cuaca WMO: Cerah, Berawan, Berkabut, Hujan, Salju, Hujan Deras, dan Badai Petir.
+- Indikator loading saat data dimuat.
+- Pesan kesalahan apabila kota tidak ditemukan atau data gagal dimuat.
+
+## Teknologi
+
+- React Native dengan Expo (Expo Router)
+- TypeScript (`.tsx`)
+- Open-Meteo Geocoding API (mencari koordinat kota)
+- Open-Meteo Forecast API (mengambil cuaca terkini, tanpa API key)
+- @expo/vector-icons (Ionicons)
+
+## Alur Kerja Aplikasi
+
+1. Pengguna memasukkan nama kota, lalu menekan tombol cari atau Enter.
+2. Aplikasi meminta koordinat (latitude dan longitude) kota ke Geocoding API.
+3. Koordinat tersebut dipakai untuk meminta data cuaca terkini ke Forecast API.
+4. Data suhu, kecepatan angin, dan kode cuaca ditampilkan dalam kartu informasi.
+
+## Struktur Berkas Utama
+
+```
+src/
+├── app/
+│   └── index.tsx          # Antarmuka utama (pencarian dan kartu cuaca)
+└── services/
+    └── weatherApi.ts      # Pengambilan data dari Open-Meteo API
+```
+
+## Cara Menjalankan
+
+1. Pastikan Node.js sudah terpasang.
+2. Clone repositori ini, lalu masuk ke foldernya:
+   ```bash
+   git clone <URL-REPOSITORI>
+   cd RamalanCuaca
+   ```
+3. Pasang dependensi:
    ```bash
    npm install
    ```
-
-2. Start the app
-
+4. Jalankan aplikasi:
    ```bash
    npx expo start
    ```
+5. Buka di emulator Android (tekan `a`) atau pada perangkat dengan aplikasi Expo Go (scan kode QR). Perangkat harus terhubung ke internet.
 
-In the output, you'll find options to open the app in a
+## Tangkapan Layar
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Tampilan awal (Bandung) | Pencarian kota lain | Kota tidak ditemukan |
+|:---:|:---:|:---:|
+| <img src="screenshots/1-tampilan-awal.png" width="220"> | <img src="screenshots/2-kota-lain.png" width="220"> | <img src="screenshots/3-kota-tidak-ditemukan.png" width="220"> |
